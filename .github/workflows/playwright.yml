@@ -17,6 +17,11 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
+    - name: Prepare test data
+      run: |
+        if [ ! -f test-data/login-users.json ]; then
+          cp test-data/login-users.example.json test-data/login-users.json
+        fi
     - name: Run Playwright tests
       run: npx playwright test
     - uses: actions/upload-artifact@v4
