@@ -1,0 +1,12 @@
+{
+  "globalsqaBanking": {
+    "customerDisplayName": "Harry Potter",
+    "customers": {
+      "harry": "Harry Potter",
+      "hermoine": "Hermoine Granger",
+      "ron": "Ron Weasly",
+      "albus": "Albus Dumbledore",
+      "neville": "Neville Longbottom"
+    }
+  }
+}
