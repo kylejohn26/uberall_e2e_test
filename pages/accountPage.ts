@@ -100,8 +100,21 @@ export class AccountPage {
   /** From `#/account` only — not available on `#/listTx`. */
   async openTransactionsTab(): Promise<void> {
     await this.transactionsTab.scrollIntoViewIfNeeded();
-    await this.transactionsTab.click();
-    await expect(this.page).toHaveURL(/\/#\/listTx$/);
+
+    // Demo app can intermittently ignore the first click; retry briefly.
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      await this.transactionsTab.click();
+
+      try {
+        await expect(this.page).toHaveURL(/\/#\/listTx$/, { timeout: 4_000 });
+        await expect(this.transactionsTable).toBeVisible({ timeout: 4_000 });
+        return;
+      } catch {
+        if (attempt === 3) break;
+      }
+    }
+
+    throw new Error(`Could not open Transactions tab. Current URL: ${this.page.url()}`);
   }
 
   /** After `#/listTx`, return to account shell for Deposit / Withdrawl tabs. */
